@@ -7,12 +7,13 @@ async function bootstrap() {
   // CORS ko update karein taaki Vercel aur Local dono chalein
   app.enableCors({
     origin: [
-      'http://localhost:3000',
-      'https://navigation-frontend.vercel.app', // Apna Vercel link yahan add karein
-      /\.vercel\.app$/ // Ye saare vercel preview links ko bhi allow kar dega
+      'http://localhost:3000',  // for local development
+      'https://navigation-frontend.vercel.app', // for Vercel link 
+      /\.vercel\.app$/ // other all over
     ],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
+    transports: ['websocket', 'polling'] // allow both websocket and polling transports
   });
 
   const PORT = process.env.PORT || 3001;
